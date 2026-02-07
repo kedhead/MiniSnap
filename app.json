@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "MiniSnap",
+    "slug": "minisnap",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "scheme": "minisnap",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#1a1a1a",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.minisnap.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "MiniSnap needs camera access to photograph your miniatures with optimized macro settings.",
+        "NSPhotoLibraryUsageDescription": "MiniSnap needs access to your Photo Library to manage miniature photos.",
+        "NSPhotoLibraryAddUsageDescription": "MiniSnap needs permission to save your miniature photos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1a1a"
+      },
+      "package": "com.minisnap.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "MiniSnap needs access to your photos to manage miniature photography.",
+          "savePhotosPermission": "MiniSnap needs permission to save miniature photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "MiniSnap needs camera access to photograph your miniatures.",
+          "enableMicrophonePermission": false
+        }
+      ],
+      "react-native-reanimated"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
